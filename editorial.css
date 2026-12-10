@@ -138,7 +138,7 @@ body{line-height:1.62}p,li{max-width:65ch}.header,.header:not(.is-scrolled){posi
 .hero {background: var(--night)}
 .hero-layout {width: min(1390px,90%); min-height: clamp(566px,50.5vw,780px); padding-block: clamp(52px,6vw,104px)}
 .hero-copy {width: 49%}
-.hero h1 {width: max-content; max-width: 100%; font-family: Georgia,'Times New Roman',serif; font-weight: 600; text-transform: uppercase; letter-spacing: -.038em; font-size: clamp(41px,5.6vw,89px); line-height: 1.02}
+.hero h1 {width: max-content; max-width: 100%; font-family: Georgia,'Times New Roman',serif; font-weight: 600; text-transform: uppercase; letter-spacing: -.038em; font-size: clamp(36px,4.88vw,76px); line-height: 1.02}
 .hero h1,.hero h1 .title-line:last-child {color: #f6efdc}
 .hero h1::after {content: ''; display: block; width: 102%; height: clamp(13px,1.7vw,25px); margin-top: 3px; background: url('assets/ochre-stroke.webp') center/100% 100% no-repeat}
 .hero-phrase {font: 600 clamp(22px,2vw,32px)/1.24 var(--serif); max-width: 30ch; color: #f3efdf; margin: 18px 0}
