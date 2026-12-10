@@ -23,3 +23,23 @@
 @media(prefers-reduced-motion:reduce){.motion-ready .about-photo.reveal{clip-path:none!important}.hero-copy{transform:none}.water{transform:scale(1.04)}}
 
 .header:not(.is-scrolled){background:linear-gradient(180deg,#062832b3 0,#06283255 72%,transparent 100%)}
+
+:root{--sea:#095461;--light:#fbfaf4;--ink:#102f39}
+.doctor-seal{width:clamp(44px,4.4vw,64px);height:auto;border-radius:50%;background:#fffefa}
+.button[href="#appointment"],.appointment-card .button{border-radius:18px;border:1px solid #ecfffa99;background:linear-gradient(135deg,#d8faf33b,#285c6380);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffffff50,0 4px 16px #063b411f}
+.appointment-card .button,.header.is-scrolled .button[href="#appointment"]{background:linear-gradient(135deg,#17646be8,#084752ee)}
+.practice{background:linear-gradient(125deg,#edf8f4,#f8f6ed 70%,#f5eada)}
+.practice-title .motif{width:54px;height:44px;stroke:var(--accent,#17757b);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:var(--wash,#d3efdf)}
+.rise{--accent:#956223;--wash:#ffd78a}.balance{--accent:#468258;--wash:#dcf0c9}.turn{--accent:#aa5c56;--wash:#f5ccc2}.focus{--accent:#545b99;--wash:#dce4f9}.orbit{--accent:#24738b;--wash:#a9dfe0}
+.motif *{transform-box:fill-box;transform-origin:center}
+.revealed .breathe path,.revealed .balance path:last-child{animation:petal 3s ease-in-out 2}
+.revealed .rise circle{animation:sunrise 3s ease-out 2}
+.revealed .turn{animation:flower 4s ease-in-out 2}
+.revealed .focus circle{animation:look 3s ease-in-out 2}
+.revealed .orbit circle{animation:stars 2s ease-in-out 2}.orbit circle:nth-child(3){animation-delay:.3s}.orbit circle:nth-child(4){animation-delay:.6s}
+@keyframes petal{50%{transform:scale(.83,1.08)}}@keyframes sunrise{0%{transform:translateY(7px);opacity:.4}65%,100%{transform:none}}@keyframes flower{50%{transform:rotate(20deg)}}@keyframes look{50%{transform:translateX(4px)}}@keyframes stars{50%{transform:scale(1.35);opacity:.65}}
+.spray{position:fixed;right:5vw;bottom:6vh;pointer-events:none;z-index:35}
+.spray i{position:absolute;width:5px;height:8px;background:#6abac5;border:1px solid #edfffa;border-radius:65% 40% 65% 50%;opacity:0;--x:-18px;--y:-26px}
+.spray i:nth-child(2){--x:-7px;--y:-37px;width:4px}.spray i:nth-child(3){--x:12px;--y:-22px;width:3px;height:5px}
+.spray.show i{animation:sprayArc .75s ease-out both}
+@keyframes sprayArc{0%{opacity:0;transform:translate(0,5px) scale(.4)}35%{opacity:.75}70%{transform:translate(var(--x),var(--y)) rotate(22deg)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 9px)) scale(.65)}}

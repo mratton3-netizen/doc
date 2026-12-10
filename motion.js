@@ -53,15 +53,15 @@
         else p.x=(p.x-.5)*screenRatio/photoRatio+.5;
         float water=1.-smoothstep(.30,.39,p.y);
         float depth=clamp((.36-p.y)/.36,0.,1.);
-        float phaseA=p.x*18.+p.y*33.-time*.48;
-        float phaseB=-p.x*25.+p.y*41.+time*.31;
-        vec2 flow=vec2(sin(phaseA)*.003+cos(phaseB)*.0011,sin(phaseA*.73+cos(phaseB)*.4)*.0026+cos(phaseB*.81)*.0011)*water*(.22+depth*.78);
+        float phaseA=p.x*18.+p.y*33.-time*.75;
+        float phaseB=-p.x*25.+p.y*41.+time*.52;
+        vec2 flow=vec2(sin(phaseA)*.006+cos(phaseB)*.002,sin(phaseA*.73+cos(phaseB)*.4)*.005+cos(phaseB*.81)*.002)*water*(.22+depth*.78);
         vec3 color=texture2D(sea,clamp(p+flow,vec2(.002),vec2(.998))).rgb;
         vec2 sun=vec2(.82+sin(time*.061)*.025,.84+cos(time*.047)*.013);
         vec2 delta=(p-sun)*vec2(1.25,1.7);
         float daylight=exp(-dot(delta,delta)*3.4);
         float breath=sin(time*.19)*.028+sin(time*.073+.7)*.014;
-        color*=1.+daylight*breath;
+        color*=1.+daylight*breath*1.9;
         color+=vec3(1.,.82,.55)*daylight*(.012+.010*sin(time*.13));
         float luminance=dot(color,vec3(.299,.587,.114));
         float crest=smoothstep(.15,.61,luminance)*water;
@@ -69,7 +69,7 @@
         float spread=.12+depth*.34;
         float offset=(p.x-reflectionX)/spread;float reflection=exp(-offset*offset);
         float sheen=pow(.5+.5*sin(phaseA*.81+sin(phaseB)*.6),3.);
-        color+=vec3(1.,.88,.66)*crest*reflection*sheen*.058;
+        color+=vec3(1.,.88,.66)*crest*reflection*sheen*.135;
         color*=1.+water*sin(phaseB*.63)*.013;
         gl_FragColor=vec4(color,1.);
       }`);
@@ -102,5 +102,20 @@
   addEventListener('resize',()=>{if(innerWidth>900)closeMenu();fitNames();updateScroll();draw();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();stop();canvas.classList.remove('ready');root.classList.remove('webgl-water');});
+  const spray=document.querySelector('.spray');
+  let lastSplash=-3000;
+  function splash(){
+    if(!motion || performance.now()-lastSplash<1700)return;
+    lastSplash=performance.now();
+    spray.classList.add('show');
+    setTimeout(()=>spray.classList.remove('show'),780);
+  }
+  document.querySelectorAll('a[href^="#"],a[target="_blank"]').forEach(a=>a.addEventListener('click',splash));
+  if('IntersectionObserver' in window){
+    const sections=new IntersectionObserver(entries=>{
+      if(scrollY>90 && entries.some(e=>e.isIntersecting))splash();
+    },{rootMargin:'-20% 0px -46% 0px'});
+    document.querySelectorAll('main section').forEach(s=>sections.observe(s));
+  }
   fitNames();setMotion(motion);
 })();
