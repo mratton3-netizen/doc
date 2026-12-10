@@ -43,3 +43,17 @@
 .spray i:nth-child(2){--x:-7px;--y:-37px;width:4px}.spray i:nth-child(3){--x:12px;--y:-22px;width:3px;height:5px}
 .spray.show i{animation:sprayArc .75s ease-out both}
 @keyframes sprayArc{0%{opacity:0;transform:translate(0,5px) scale(.4)}35%{opacity:.75}70%{transform:translate(var(--x),var(--y)) rotate(22deg)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 9px)) scale(.65)}}
+
+:root{--sans:'Manrope',Arial,sans-serif;--serif:'Literata',Georgia,serif}
+.hero{height:auto;min-height:100svh;max-height:none}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:4vw;padding-block:clamp(138px,18vh,195px) 100px}
+.hero h1{font-weight:600;font-size:clamp(48px,6.1vw,100px);letter-spacing:-.045em;line-height:1.13}
+.intro-bio{color:#f4f5ee;max-width:53ch;font:400 clamp(16px,1.2vw,19px)/1.65 var(--sans);margin-top:24px}
+.intro-portrait{align-self:end;position:relative}.intro-portrait img{width:100%;height:auto;display:block;mask-image:linear-gradient(#000 82%,transparent);-webkit-mask-image:linear-gradient(#000 82%,transparent)}
+.intro-education{display:inline-block;color:#eaf6f4;margin-top:17px;text-decoration:underline;text-underline-offset:4px;font-size:.88rem}
+.hero .hero-meta{margin-top:19px}
+.button[href="#appointment"],.appointment-card .button{background:linear-gradient(120deg,#fff2,#c8fffc0d 58%,#fff2);border:1px solid #f2fffc88;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 #fff5}
+.appointment-card .button,.header.is-scrolled .button[href="#appointment"]{color:#073c46;background:#59999c17;border-color:#37767c80}
+.spray{right:4vw;bottom:14vh}.spray:after{content:'';position:absolute;right:-11px;bottom:0;width:54px;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#8dbbbf,#fff7d9,transparent);border-radius:50%}.spray.show:after{animation:glint .72s ease-out both}
+@keyframes glint{0%{transform:scaleX(.1);opacity:0}36%{opacity:.9}100%{transform:translateX(-12px) scaleX(1.2);opacity:0}}
+@media(max-width:720px){.hero-layout{grid-template-columns:1fr;padding-block:110px 76px;gap:14px}.intro-portrait{justify-self:end;width:min(56%,235px)}.hero h1{font-size:clamp(39px,8.7vw,62px)}.hero .hero-actions{margin-top:22px}.intro-bio{margin-top:15px}.hero-specialty{margin-top:15px}}

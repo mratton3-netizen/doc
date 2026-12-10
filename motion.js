@@ -4,7 +4,7 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
   const header=document.getElementById('site-header'),hero=document.querySelector('.hero');
-  const portrait=document.querySelector('.about-photo img'),motionButton=document.querySelector('.motion-toggle');
+  const portrait=document.querySelector('.intro-portrait img'),motionButton=document.querySelector('.motion-toggle');
   const image=document.getElementById('sea-texture'),canvas=document.getElementById('ocean');
   let motion=!reduced.matches,gl=null,program=null,uniforms=null,initialized=false;
   let frame=0,running=false,visible=true,previous=0,elapsed=0,scrollFrame=0;
@@ -53,9 +53,14 @@
         else p.x=(p.x-.5)*screenRatio/photoRatio+.5;
         float water=1.-smoothstep(.30,.39,p.y);
         float depth=clamp((.36-p.y)/.36,0.,1.);
-        float phaseA=p.x*18.+p.y*33.-time*.75;
-        float phaseB=-p.x*25.+p.y*41.+time*.52;
-        vec2 flow=vec2(sin(phaseA)*.006+cos(phaseB)*.002,sin(phaseA*.73+cos(phaseB)*.4)*.005+cos(phaseB*.81)*.002)*water*(.22+depth*.78);
+        // Distant water has shorter projected wavelengths and less visible lift.
+        float distanceScale = mix(2.6, 1.0, depth);
+        float phaseA = p.x*9.0 + log(1.0+depth*3.0)*8.0 - time*.78;
+        float phaseB = p.x*15.0 - log(1.0+depth*3.0)*13.0 + time*.94;
+        float ripple = sin(p.x*42.0 + p.y*57.0*distanceScale - time*1.26);
+        float lift = sin(phaseA) + .26*sin(phaseB) + .08*ripple;
+        vec2 flow = vec2(.005*cos(phaseA)+.0012*cos(phaseB),.007*lift)
+                    * water * smoothstep(0.0,.85,depth);
         vec3 color=texture2D(sea,clamp(p+flow,vec2(.002),vec2(.998))).rgb;
         vec2 sun=vec2(.82+sin(time*.061)*.025,.84+cos(time*.047)*.013);
         vec2 delta=(p-sun)*vec2(1.25,1.7);
@@ -114,8 +119,8 @@
   if('IntersectionObserver' in window){
     const sections=new IntersectionObserver(entries=>{
       if(scrollY>90 && entries.some(e=>e.isIntersecting))splash();
-    },{rootMargin:'-20% 0px -46% 0px'});
-    document.querySelectorAll('main section').forEach(s=>sections.observe(s));
+    },{rootMargin:'-15% 0px -44% 0px'});
+    document.querySelectorAll('main section, .training-year').forEach(s=>sections.observe(s));
   }
   fitNames();setMotion(motion);
 })();

@@ -10,8 +10,9 @@
   <meta property="og:type" content="website">
   <title>Антон Красноглазов · Психиатрия и психотерапия</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23071722'/%3E%3Cpath d='M10 26Q21 15 32 26T54 26M10 38Q21 27 32 38T54 38' stroke='%23c9e7f0' fill='none' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/PT_Serif-Web-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="editorial.css?v=20261210-tide">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="editorial.css?v=20261210-swell">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -24,33 +25,16 @@
 <main id="main">
   <section id="home" class="hero" aria-labelledby="hero-title">
     <div class="water" aria-hidden="true"><img id="sea-texture" src="assets/marine-no-ship.png" alt="" width="1672" height="941" fetchpriority="high"><canvas id="ocean"></canvas><div class="water-light"></div><div class="water-shade"></div></div>
-    <div class="hero-layout wrap">
+    <div class="hero-layout wrap" id="about">
       <div class="hero-copy">
         <h1 id="hero-title"><span class="title-line"><span>Антон</span></span><span class="title-line"><span>Красноглазов</span></span></h1>
         <p class="hero-specialty">Врач-психиатр, психотерапевт</p>
-        <span class="hero-rule" aria-hidden="true"></span>
-        <p class="hero-description">О психике, человеке<br>и возможностях перемен.</p>
+        <p class="intro-bio">Помогаю разобраться, когда тревога, изменения настроения или сна начинают влиять на повседневную жизнь. На консультации мы обсудим, что вас беспокоит, и вместе наметим дальнейшие шаги.</p>
         <div class="hero-actions"><a href="#appointment" class="button button-cream primary">Записаться на приём</a><a href="#practice" class="text-link">С чем я работаю</a></div>
-        <div class="hero-meta"><span>Москва</span><span>Приём с 16 лет</span></div>
-      </div>
+        <div class="hero-meta"><span>Москва</span><span>Приём с 16 лет</span></div><a class="intro-education" href="#education">Моё образование и подготовка ↗</a>
+      </div><figure class="intro-portrait"><img src="assets/anton-profile-refined.png" alt="Антон Андреевич Красноглазов" width="1122" height="1402"></figure>
     </div>
-    <div class="hero-bottom wrap"><a href="#about" class="scroll-note">Познакомимся ближе<span aria-hidden="true"></span></a><button class="motion-toggle" aria-pressed="true"><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M1 7q7-9 15 0t15 0M1 16q7-9 15 0t15 0"/></svg><span>Движение: вкл.</span></button></div>
-  </section>
-  <section id="about" class="about section" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="section-label"><span class="eyebrow">Обо мне</span><span class="meta">Внимание к человеку. Точность в деталях.</span></div>
-      <div class="about-layout">
-        <div class="about-copy">
-          <h2 id="about-title">Антон<br>Красноглазов</h2>
-          <p class="about-specialty">Психиатрия и психотерапия</p>
-          <p class="lead">Я Антон Андреевич Красноглазов, врач-психиатр и психотерапевт. Работаю с тревожными, аффективными и другими психическими расстройствами.</p>
-          <p>В основе моей работы — доказательная медицина, клиническая диагностика и внимание к тому, как состояние влияет на повседневную жизнь человека.</p>
-          <p>Консультация — возможность последовательно обсудить ваши переживания, уточнить причины трудностей и определить дальнейший план помощи.</p>
-          <a href="#education" class="text-link">Образование и профессиональная подготовка</a>
-        </div>
-        <figure class="about-photo"><div class="portrait-accent" aria-hidden="true"></div><img src="assets/anton-profile-refined.png" alt="Чёрно-белый портрет Антона Красноглазова в чёрной водолазке, поворот в три четверти" width="1122" height="1402" loading="lazy"><figcaption>Антон Андреевич Красноглазов</figcaption></figure>
-      </div>
-    </div>
+    <div class="hero-bottom wrap"><a href="#practice" class="scroll-note">К направлениям работы<span aria-hidden="true"></span></a><button class="motion-toggle" aria-pressed="true"><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M1 7q7-9 15 0t15 0M1 16q7-9 15 0t15 0"/></svg><span>Движение: вкл.</span></button></div>
   </section>
   <section id="practice" class="section practice" aria-labelledby="practice-title"><div class="wrap"><div class="section-label"><span class="eyebrow">С чем я работаю</span><span class="meta">Не обязательно знать свой диагноз</span></div><div class="section-heading"><h2 id="practice-title">От первого вопроса<br><em>к ясности.</em></h2><p>Можно начать с того, что вас беспокоит. Название состояния и дальнейшие шаги обсудим на консультации.</p></div>
     <div class="practice-list">
@@ -76,7 +60,7 @@
   <section id="appointment" class="section appointment wrap" aria-labelledby="appointment-title"><div class="section-label"><span class="eyebrow">Запись на приём</span><span class="meta">Москва · с 16 лет</span></div><div class="appointment-layout"><div><h2 id="appointment-title">Оставим место<br><em>для перемен.</em></h2><p>Актуальное расписание, стоимость и условия приёма доступны при записи на сайте клиники.</p></div><div class="appointment-card"><p class="eyebrow">Семейный доктор</p><h3>Антон Андреевич<br>Красноглазов</h3><p>Врач-психиатр, психотерапевт<br>Пациенты с 16 лет</p><a class="button button-sea primary" href="https://www.fdoctor-med.ru/specialists/krasnoglazov-anton-andreevic/" target="_blank" rel="noopener noreferrer">Записаться в клинике</a><span class="meta">Запись откроется на сайте клиники.</span></div></div></section>
 </main>
 <footer class="wrap"><div class="footer-top"><a class="footer-name" href="#home">Антон Красноглазов<span>Психиатрия и психотерапия</span></a><nav aria-label="Ссылки в подвале"><a href="#education">Образование</a><a href="#reviews">Отзывы</a><a href="#appointment">Записаться</a></nav></div><div class="footer-bottom"><span>© 2026 Антон Красноглазов</span><p>Информация носит ознакомительный характер и не заменяет консультацию врача. Имеются противопоказания, необходима консультация специалиста.</p></div></footer>
-<script src="motion.js?v=20261210-tide"></script>
+<script src="motion.js?v=20261210-swell"></script>
 <div class="spray" aria-hidden="true"><i></i><i></i><i></i></div></body>
 </html>
 
